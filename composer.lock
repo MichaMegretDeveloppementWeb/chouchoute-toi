@@ -783,7 +783,7 @@
             "dist": {
                 "type": "path",
                 "url": "packages/falcon-ui-kit",
-                "reference": "b79fc32252d03d72d1e85d319c45cf11b68806f7"
+                "reference": "6f3ff92a51bfb498b3a1b75e2a39f4a9913b66fa"
             },
             "require": {
                 "laravel/framework": "^13.12",
