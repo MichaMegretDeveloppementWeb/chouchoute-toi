@@ -10,27 +10,6 @@
     "license": "MIT",
     "repositories": [
         {
-            "type": "path",
-            "url": "packages/falcon-booking",
-            "options": {
-                "symlink": true
-            }
-        },
-        {
-            "type": "path",
-            "url": "packages/falcon-analytics",
-            "options": {
-                "symlink": true
-            }
-        },
-        {
-            "type": "path",
-            "url": "packages/falcon-ui-kit",
-            "options": {
-                "symlink": true
-            }
-        },
-        {
             "type": "vcs",
             "url": "https://github.com/MichaMegretDeveloppementWeb/falcon-booking.git"
         },
@@ -45,9 +24,9 @@
     ],
     "require": {
         "php": "^8.5",
-        "falcon/analytics": "^1.0@dev",
-        "falcon/booking": "^1.0@dev",
-        "falcon/ui-kit": "^1.0@dev",
+        "falcon/analytics": "^1.0",
+        "falcon/booking": "^1.0",
+        "falcon/ui-kit": "^1.0",
         "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.2"
@@ -86,6 +65,7 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
             "@php artisan migrate --force",
+            "@php artisan storage:link",
             "npm install",
             "npm run build"
         ],
@@ -109,7 +89,9 @@
             "@php artisan package:discover --ansi"
         ],
         "post-update-cmd": [
-            "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
+            "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
+        ],
+        "boost": [
             "@php artisan boost:update --ansi"
         ],
         "post-root-package-install": [

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4842df424c389516fa2c8e663baa9f23",
+    "content-hash": "439f79af0cce4a049b79f9b4364e7897",
     "packages": [
         {
             "name": "brick/math",
@@ -585,11 +585,17 @@
         },
         {
             "name": "falcon/analytics",
-            "version": "dev-main",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-analytics.git",
+                "reference": "83425533bac5fc8e5dcb6a04fdcf67f157a639b8"
+            },
             "dist": {
-                "type": "path",
-                "url": "packages/falcon-analytics",
-                "reference": "1fce3f5d549fcae6cc883a67f0533e9f09ca6c20"
+                "type": "zip",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-analytics/zipball/83425533bac5fc8e5dcb6a04fdcf67f157a639b8",
+                "reference": "83425533bac5fc8e5dcb6a04fdcf67f157a639b8",
+                "shasum": ""
             },
             "require": {
                 "ext-intl": "*",
@@ -672,18 +678,25 @@
                 }
             ],
             "description": "First-party, privacy-aware web analytics for Laravel admin spaces.",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/tree/v1.0.0",
+                "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/issues"
+            },
+            "time": "2026-12-01T21:58:11+00:00"
         },
         {
             "name": "falcon/booking",
-            "version": "dev-main",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-booking.git",
+                "reference": "9b8aa9d1149b79e178c6ce9d72422576a247023c"
+            },
             "dist": {
-                "type": "path",
-                "url": "packages/falcon-booking",
-                "reference": "764b4f8b19b8131777a64c87e89164b3a99be11b"
+                "type": "zip",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-booking/zipball/9b8aa9d1149b79e178c6ce9d72422576a247023c",
+                "reference": "9b8aa9d1149b79e178c6ce9d72422576a247023c",
+                "shasum": ""
             },
             "require": {
                 "egulias/email-validator": "^4.0",
@@ -772,18 +785,25 @@
                 }
             ],
             "description": "Online booking and agenda management for Laravel, built for independent practitioners.",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-booking/tree/v1.0.0",
+                "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-booking/issues"
+            },
+            "time": "2026-12-01T21:13:26+00:00"
         },
         {
             "name": "falcon/ui-kit",
-            "version": "dev-main",
+            "version": "v1.0.0",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-ui-kit.git",
+                "reference": "7cc453e821789b6f72168535786a834684f327ee"
+            },
             "dist": {
-                "type": "path",
-                "url": "packages/falcon-ui-kit",
-                "reference": "5e5365d020db58673297553069ca8130893416a4"
+                "type": "zip",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-ui-kit/zipball/7cc453e821789b6f72168535786a834684f327ee",
+                "reference": "7cc453e821789b6f72168535786a834684f327ee",
+                "shasum": ""
             },
             "require": {
                 "laravel/framework": "^13.12",
@@ -859,10 +879,11 @@
                 }
             ],
             "description": "Infrastructure de rendu et système visuel de la suite Falcon.",
-            "transport-options": {
-                "symlink": true,
-                "relative": true
-            }
+            "support": {
+                "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-ui-kit/tree/v1.0.0",
+                "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-ui-kit/issues"
+            },
+            "time": "2026-12-01T19:52:33+00:00"
         },
         {
             "name": "fruitcake/php-cors",
@@ -10285,11 +10306,7 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "falcon/analytics": 20,
-        "falcon/booking": 20,
-        "falcon/ui-kit": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
