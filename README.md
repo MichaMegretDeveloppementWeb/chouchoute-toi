@@ -12,14 +12,14 @@ Le site est servi par Herd sur https://chouchoute-toi.test. Il n'y a rien à
 lancer pour l'afficher.
 
 ```bash
-composer setup     # dépendances, .env, clé, migrations, build
+composer setup     # dépendances, .env, clé, migrations, lien du stockage, build
 npm run dev        # rechargement à chaud pendant qu'on travaille
 ```
 
 ## Les trois paquets
 
 L'essentiel des écrans ne vit pas ici. Le projet assemble trois paquets
-maison, développés en parallèle dans `packages/` et liés par symlink :
+maison, pris par leurs étiquettes (`^1.0`) sur leurs dépôts GitHub :
 
 | Paquet | Ce qu'il apporte |
 |---|---|
@@ -70,6 +70,30 @@ depuis ici, leurs dépendances n'étant pas les nôtres :
 ```bash
 cd packages/falcon-booking && composer qa
 ```
+
+### Travailler sur un paquet
+
+Chaque paquet se développe dans `packages/`, dans son propre dépôt. Pour voir
+une modification d'un paquet dans le site, liez-le le temps du travail ·
+
+```bash
+composer config repositories.falcon-booking path packages/falcon-booking
+composer config minimum-stability dev
+composer update falcon/booking
+```
+
+**Avant tout commit, revenez aux étiquettes** · un lien laissé ferait chercher
+au serveur un dossier qu'il n'a pas, et `ThePackagesComeFromTheirTagsTest` le
+refuse ·
+
+```bash
+git checkout composer.json composer.lock
+composer install
+php artisan vendor:publish --tag=laravel-assets --force
+```
+
+Une modification d'un paquet arrive dans le site par l'étiquette suivante de ce
+paquet.
 
 ## Documentation
 
