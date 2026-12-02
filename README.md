@@ -16,6 +16,14 @@ composer setup     # dépendances, .env, clé, migrations, lien du stockage, bui
 npm run dev        # rechargement à chaud pendant qu'on travaille
 ```
 
+Les trois paquets viennent de dépôts GitHub privés : Composer a besoin d'un
+jeton qui les lit, réglé une fois sur le poste, jamais dans le projet. Le
+serveur en demande un aussi, le jour de la mise en ligne.
+
+```bash
+composer config --global --auth github-oauth.github.com VOTRE_JETON
+```
+
 ## Les trois paquets
 
 L'essentiel des écrans ne vit pas ici. Le projet assemble trois paquets
