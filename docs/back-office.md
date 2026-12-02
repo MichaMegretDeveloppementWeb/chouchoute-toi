@@ -181,14 +181,10 @@ vigueur, au point « Périodes ».
 Allonger une période garde davantage, aussitôt. En raccourcir une n'efface rien seule · le diagnostic dit que la réduction
 attend, et `php artisan analytics:shorten` l'applique.
 
-**`config/analytics.php` est le fichier du paquet**, à six choix près · les deux
-gardes ci-dessus, la coquille `layout.admin`, `auth:admin` sur les deux groupes
-d'écrans, et les périodes. Pour relire ses commentaires à jour après une version
-du paquet, le republier, puis remettre ces six choix ·
-
-```bash
-php artisan vendor:publish --tag=analytics-config --force
-```
+**`config/analytics.php` est le fichier du paquet**, à quelques choix du site
+près, chacun commenté à sa ligne · les deux gardes ci-dessus, les périodes, et
+ce que la coquille demande. Après une version du paquet, le republier puis
+remettre ces choix · le README le dit, « Les trois paquets ».
 
 ## L'heure du site
 

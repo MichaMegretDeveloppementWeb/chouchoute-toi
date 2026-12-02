@@ -184,6 +184,27 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | The roles of the team
+    |--------------------------------------------------------------------------
+    |
+    | The host's class that declares its roles and what each opens in
+    | analytics · it implements
+    | Falcon\Analytics\Contracts\Authorization\DeclaresRoles, see
+    | docs/autorisation.md. While no class answers to this name, every
+    | signed-in account opens what the rules leave open. Once one does, an
+    | account whose role it does not declare opens nothing of analytics.
+    |
+    | The role is read in this column of the signed-in account · a host may
+    | share one role between its packages, or give each package its own.
+    |
+    */
+
+    'roles' => 'App\Analytics\Roles',
+
+    'roles_column' => 'role',
+
+    /*
+    |--------------------------------------------------------------------------
     | Public area
     |--------------------------------------------------------------------------
     |
@@ -242,6 +263,12 @@ return [
     'periods' => [7 => null, 30 => null, 90 => null, 365 => '12 derniers mois'],
 
     'default_period' => 30,
+
+    // The zone the figures' days are cut in and their hours shown · a name
+    // like 'Europe/Paris'. Null: the application's. Changing it rebuilds the
+    // days at the next passes of the maintenance, and the screens say it
+    // meanwhile. Every instant stays written in UTC.
+    'timezone' => null,
 
     'session' => [
         // A session is open while its last activity is less than this many
@@ -320,6 +347,12 @@ return [
         // params (utm_*, gclid, fbclid, custom ad params) are kept; only likely
         // PII is removed. Set to [] to store URLs verbatim.
         'redact_query_params' => ['token', 'access_token', 'auth', 'password', 'secret', 'apikey', 'api_key', 'otp', 'signature', 'email'],
+
+        // Route parameters whose value is replaced by their name in stored URLs,
+        // `/my-project/{dossier}` · a token a personal link carries in its path,
+        // for instance. Matched against the application's routes, so a page of
+        // the same model is one page. Empty: no path is masked.
+        'redact_route_parameters' => [],
     ],
 
     /*

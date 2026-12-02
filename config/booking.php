@@ -42,6 +42,40 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | The accounts of the team
+    |--------------------------------------------------------------------------
+    |
+    | The host's class that creates the accounts the team signs in with, and
+    | follows what becomes of them · it implements
+    | Falcon\Booking\Contracts\Admin\Account\ProvidesAccounts, see
+    | docs/autorisation.md. While no class answers to this name, nothing
+    | changes: a fiche gives no access, and no screen speaks of one. Null turns
+    | them off, whatever exists.
+    |
+    */
+    'accounts' => 'App\Booking\Accounts',
+
+    /*
+    |--------------------------------------------------------------------------
+    | The roles of the team
+    |--------------------------------------------------------------------------
+    |
+    | The host's class that declares its roles and what each opens in booking ·
+    | it implements Falcon\Booking\Contracts\Authorization\DeclaresRoles, see
+    | docs/autorisation.md. While no class answers to this name, every
+    | signed-in account opens what the rules leave open. Once one does, an
+    | account whose role it does not declare opens nothing of booking.
+    |
+    | The role is read in this column of the signed-in account · a host may
+    | share one role between its packages, or give each package its own.
+    |
+    */
+    'roles' => 'App\Booking\Roles',
+
+    'roles_column' => 'role',
+
+    /*
+    |--------------------------------------------------------------------------
     | The shell around each area
     |--------------------------------------------------------------------------
     |
@@ -50,9 +84,9 @@ return [
     | write it: 'layout.admin' for <x-layout.admin>. Null uses the package's own
     | shell.
     |
-    | The back office's is a stopgap and nothing more: a host that has one names
-    | it here. The public page's is not — an establishment with no website has
-    | only that page, and the package draws it whole.
+    | The back office's carries the package's own sidebar: a host whose back
+    | office has its own names it here. The public page's is drawn whole · an
+    | establishment with no website has only that page.
     |
     | There is no section to name any more. A component layout has a slot, and a
     | slot cannot be missed the way a section name could.
@@ -95,17 +129,18 @@ return [
         // the chosen one is mounted.
         'identification' => 'magic_link',
 
-        // How many days a link stays open. It opens a whole history and not
-        // one visit, so it expires; every message stamps a fresh one, and a
-        // client whose link died goes through "retrouver mes rendez-vous".
+        // How many days a link stays open. It can open a client's whole
+        // space, so it expires · an e-mail that carries one mints it fresh, and
+        // a client whose link died goes through "retrouver mes rendez-vous".
         'link_lifetime_days' => 30,
     ],
 
     /*
     | There is nothing to set for the assets, and that is the point.
     |
-    | The package compiles its sheet and its script, ships them already
-    | compiled, and `vendor:publish` lays a copy in your public directory. You
+    | The package compiles its sheet, its two scripts and its sheet of flags,
+    | ships them already compiled, and `vendor:publish` lays a copy in your
+    | public directory. You
     | import nothing, scan none of the package's views, and install no build
     | dependency.
     |
@@ -259,9 +294,10 @@ return [
     |
     |     * * * * * cd /path/to/project && php artisan schedule:run >> /dev/null 2>&1
     |
-    | False unhooks them, for a host that would rather call `booking:remind` and
-    | `booking:send-messages` on its own terms. The commands stay registered
-    | either way.
+    | False unhooks them, for a host that would rather call them on its own
+    | terms · `booking:remind` and `booking:send-messages` every quarter of an
+    | hour, `booking:forget-clients --force` every night. The commands stay
+    | registered either way.
     */
     'scheduler' => [
         'enabled' => true,
@@ -393,15 +429,20 @@ return [
         | Who the establishment warns, and about what · the client, by e-mail
         | and by text message, then the team.
         |
-        | `recipients` is a list of addresses and not of accounts, which is what
-        | makes it writable before accounts exist: the day practitioners and
-        | administrators have access, the list derives from their roles and the
-        | switches do not move.
+        | `recipients` is a list of addresses and not of accounts · it is
+        | written on the Notifications screen, whoever has an account.
         */
         'notifications' => [
+            // Whether text messages are sent at all, the switch of the SMS card
+            // of the Notifications screen. Off, nothing offers a text, nothing
+            // sends one, and the reminders by text wait: an appointment keeps
+            // its own, which leaves once texts are on again. On, texts still
+            // need an SMS account set up on the same card.
+            'texts' => true,
+
             // What the client hears, and by which channel. No text message
-            // leaves while no SMS account is set up on the Notifications
-            // screen, nor to a number that does not receive texts.
+            // leaves while texts are off or no SMS account is set up on the
+            // Notifications screen, nor to a number that does not receive texts.
             'client' => [
                 // What they do themselves online: the e-mail always leaves, it
                 // carries the link to move or cancel; a text message joins it
@@ -431,10 +472,14 @@ return [
             // agenda.
             'recipients' => [],
 
-            // The practitioner taking the appointment, at the address on their
-            // record. Without an address they are simply not warned.
+            // The practitioners of the visit, at the address on their record:
+            // of what a client does online, and of what another member does on
+            // the agenda, never of their own gesture, recognised by the
+            // address of the account signed in. Without an address, or
+            // archived, they are not warned.
             'notify_practitioner' => true,
 
+            // What the team hears of, online and on the agenda alike.
             'on_booked' => true,
             'on_moved' => true,
             'on_cancelled' => true,
@@ -453,14 +498,18 @@ return [
 
             // Should stay below the minimum booking notice, otherwise a share
             // of appointments can never be reminded: the reminder time has
-            // already passed when they are booked. Warned about, not forbidden.
+            // already passed when they are booked. Nothing forbids it, nothing
+            // warns of it.
             'lead_hours' => 24,
         ],
 
+        // Slots land on the step, counted from the opening of their window.
         'slot' => [
             'granularity_minutes' => 15,
         ],
 
+        // The buffer of the last appointment of a window may spill past its
+        // closing: there is no one after it to make room for.
         'buffer' => [
             'default_minutes' => 15,
         ],
@@ -481,13 +530,19 @@ return [
 
         'lifecycle' => [
 
-            // When a scheduled task of the package last finished. Operational
-            // and not a business setting, the only key here that is not one:
-            // it is declared so the repository accepts it, and left out of
-            // `BookingSettingsSeeder::MANDATORY` because seeding it would claim
-            // the scheduler had already run. It exists because `booking:check`
-            // has to answer "is the cron running".
+            // Two facts the package writes, and no business setting: declared
+            // so the repository accepts them, and left out of
+            // `BookingSettingsSeeder::MANDATORY` because seeding them would
+            // claim something happened.
+            //
+            // When a scheduled task of the package last finished · it exists
+            // because `booking:check` has to answer "is the cron running".
             'scheduler_seen_at' => null,
+
+            // The refusals of the public pages that carried the mark of a
+            // proxy the host does not declare, over the last seven days ·
+            // read by `booking:check` and by the planning.
+            'proxy_refusals' => null,
         ],
     ],
 ];
