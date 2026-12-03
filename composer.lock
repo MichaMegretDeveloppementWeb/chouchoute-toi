@@ -589,12 +589,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-analytics.git",
-                "reference": "83425533bac5fc8e5dcb6a04fdcf67f157a639b8"
+                "reference": "656394907bda991923657a13cd82adbd5078e07e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-analytics/zipball/83425533bac5fc8e5dcb6a04fdcf67f157a639b8",
-                "reference": "83425533bac5fc8e5dcb6a04fdcf67f157a639b8",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-analytics/zipball/656394907bda991923657a13cd82adbd5078e07e",
+                "reference": "656394907bda991923657a13cd82adbd5078e07e",
                 "shasum": ""
             },
             "require": {
@@ -682,7 +682,7 @@
                 "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/tree/v1.0.0",
                 "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/issues"
             },
-            "time": "2026-12-01T21:58:11+00:00"
+            "time": "2026-12-03T22:23:33+00:00"
         },
         {
             "name": "falcon/booking",

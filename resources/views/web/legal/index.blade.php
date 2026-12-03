@@ -80,12 +80,26 @@
             </div>
 
             <div>
-                <h2 class="mb-4 text-xl font-semibold text-dark">Cookies</h2>
-                <p class="text-base leading-[1.7] text-charcoal">
-                    Ce site utilise uniquement des cookies techniques nécessaires à son bon fonctionnement
-                    (session, sécurité CSRF). Aucun cookie publicitaire, de suivi ou d'analyse n'est déposé.
-                    Aucune donnée personnelle n'est collectée à des fins commerciales.
-                </p>
+                <h2 id="cookies" class="mb-4 text-xl font-semibold text-dark">Cookies</h2>
+                <div class="space-y-4 text-base leading-[1.7] text-charcoal">
+                    <p>
+                        Ce site utilise des cookies techniques (session, sécurité CSRF) et un cookie de mesure
+                        d'audience propre au site, gardé treize mois au plus, sans aucun tiers.
+                        @unless ($measureRefused)
+                            Vous pouvez la désactiver ici :
+                        @endunless
+                    </p>
+                    <form method="POST" action="{{ route('analytics.web.choice') }}">
+                        @csrf
+                        <input type="hidden" name="return" value="{{ route('legal', [], false) }}">
+                        @if ($measureRefused)
+                            <p>La mesure est désactivée sur ce navigateur.</p>
+                            <button type="submit" name="choice" value="resume" class="cursor-pointer font-medium text-dark transition-colors hover:text-wine">Réactiver la mesure</button>
+                        @else
+                            <button type="submit" name="choice" value="refuse" class="cursor-pointer font-medium text-dark transition-colors hover:text-wine">Désactiver la mesure</button>
+                        @endif
+                    </form>
+                </div>
             </div>
 
             <div>
