@@ -51,6 +51,14 @@ final class TheSidebarIsDrawnByItsRowsTest extends TestCase
         $this->assertMatchesRegularExpression('/\.ui-sidebar-submenu \.ui-sidebar-link \{[^}]*min-height: 40px;[^}]*padding: 10px 22px 10px 52px;/s', $sheet, 'Les pages d’une section ne sont plus alignées sur son libellé.');
     }
 
+    /** The chevron's icon sits in the middle of the box the keyboard rings, at the row's edge. */
+    public function test_a_sections_chevron_sits_in_the_middle_of_its_box(): void
+    {
+        $chevron = $this->declarationsOf($this->sheet('admin/sidebar.css'), '.ui-sidebar-collapsible > .ui-sidebar-chevron');
+
+        $this->assertSame('0 22px', $chevron['padding'] ?? null, 'The chevron keeps more room on one side of its icon than on the other.');
+    }
+
     public function test_an_unrolled_section_inside_a_section_has_a_rule_under_its_name(): void
     {
         $sheet = $this->sheet('admin/sidebar.css');

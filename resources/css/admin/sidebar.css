@@ -145,7 +145,7 @@
        its own · the kit's would add to it. */
     .ui-sidebar-collapsible > .ui-sidebar-chevron {
         width: auto;
-        padding: 0 22px 0 12px;
+        padding: 0 22px;
     }
 
     .ui-sidebar-collapsible > .ui-sidebar-chevron > .ui-icon {
