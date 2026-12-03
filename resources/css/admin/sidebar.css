@@ -134,19 +134,22 @@
     }
 
     .ui-sidebar-collapsible > :is(.ui-sidebar-gap, .ui-sidebar-chevron) {
-        align-self: stretch;
         min-height: 0;
-        height: auto;
-        margin-block: 0;
     }
 
     .ui-sidebar-collapsible > .ui-sidebar-gap {
         padding: 13px 0 13px 22px;
     }
 
+    /* The chevron's room is its padding here, so its icon keeps no margin of
+       its own · the kit's would add to it. */
     .ui-sidebar-collapsible > .ui-sidebar-chevron {
         width: auto;
         padding: 0 22px 0 12px;
+    }
+
+    .ui-sidebar-collapsible > .ui-sidebar-chevron > .ui-icon {
+        margin-right: 0;
     }
 
     .ui-sidebar-collapsible .ui-icon {
