@@ -49,9 +49,9 @@ des écrans sans style, un collecteur non posé ne mesure rien, et rien nulle
 part ne s'en plaint.
 
 `config/booking.php` et `config/analytics.php` sont les fichiers que livrent
-les paquets, à quelques choix du site près, chacun commenté à sa ligne. Le kit
-tourne sur ses réglages par défaut et n'a pas de fichier ici. Quand une
-nouvelle version d'un paquet ajoute ou retire un réglage,
+les paquets, à quelques choix du site près. Le kit tourne sur ses réglages par
+défaut et n'a pas de fichier ici. Quand une nouvelle version d'un paquet
+ajoute, retire ou change la forme d'un réglage,
 `ThePublishedConfigurationsFollowTheirPackagesTest` échoue et nomme la clé.
 Republiez alors le fichier, puis remettez les choix du site, que
 `git diff` montre :

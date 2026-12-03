@@ -182,9 +182,8 @@ Allonger une période garde davantage, aussitôt. En raccourcir une n'efface rie
 attend, et `php artisan analytics:shorten` l'applique.
 
 **`config/analytics.php` est le fichier du paquet**, à quelques choix du site
-près, chacun commenté à sa ligne · les deux gardes ci-dessus, les périodes, et
-ce que la coquille demande. Après une version du paquet, le republier puis
-remettre ces choix · le README le dit, « Les trois paquets ».
+près. Après une version du paquet, le republier puis remettre ces choix · le
+README le dit, « Les trois paquets ».
 
 ## L'heure du site
 
