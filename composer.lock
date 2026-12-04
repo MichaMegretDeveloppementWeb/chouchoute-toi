@@ -589,12 +589,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-analytics.git",
-                "reference": "656394907bda991923657a13cd82adbd5078e07e"
+                "reference": "215d1544dff003ffd00f8fdc011799f41e4692d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-analytics/zipball/656394907bda991923657a13cd82adbd5078e07e",
-                "reference": "656394907bda991923657a13cd82adbd5078e07e",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-analytics/zipball/215d1544dff003ffd00f8fdc011799f41e4692d0",
+                "reference": "215d1544dff003ffd00f8fdc011799f41e4692d0",
                 "shasum": ""
             },
             "require": {
@@ -682,7 +682,7 @@
                 "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/tree/v1.0.0",
                 "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-analytics/issues"
             },
-            "time": "2026-12-03T22:23:33+00:00"
+            "time": "2026-12-04T14:08:14+00:00"
         },
         {
             "name": "falcon/booking",
@@ -797,12 +797,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:MichaMegretDeveloppementWeb/falcon-ui-kit.git",
-                "reference": "9db4ba9a34b33f4fe06fbb85ff980e7e7b0d0eb8"
+                "reference": "dd5dba3b4d6870e2f5b37da6bc46fb6317ad7e9a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-ui-kit/zipball/9db4ba9a34b33f4fe06fbb85ff980e7e7b0d0eb8",
-                "reference": "9db4ba9a34b33f4fe06fbb85ff980e7e7b0d0eb8",
+                "url": "https://api.github.com/repos/MichaMegretDeveloppementWeb/falcon-ui-kit/zipball/dd5dba3b4d6870e2f5b37da6bc46fb6317ad7e9a",
+                "reference": "dd5dba3b4d6870e2f5b37da6bc46fb6317ad7e9a",
                 "shasum": ""
             },
             "require": {
@@ -883,7 +883,7 @@
                 "source": "https://github.com/MichaMegretDeveloppementWeb/falcon-ui-kit/tree/v1.0.0",
                 "issues": "https://github.com/MichaMegretDeveloppementWeb/falcon-ui-kit/issues"
             },
-            "time": "2026-12-03T15:36:08+00:00"
+            "time": "2026-12-04T14:36:14+00:00"
         },
         {
             "name": "fruitcake/php-cors",

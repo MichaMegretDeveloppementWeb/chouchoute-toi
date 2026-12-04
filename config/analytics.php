@@ -74,6 +74,12 @@ return [
 
     'exclude_ips' => [],
 
+    // How many facts refused over the days watched before Analytics weighs them
+    // against the pages counted · below it, nothing is said, in the log or on
+    // the screens, and analytics:check gives the figures. A whole number, at
+    // least 1.
+    'refused_facts_at_least' => 20,
+
     /*
     |--------------------------------------------------------------------------
     | The measure, and the visitor's choice
