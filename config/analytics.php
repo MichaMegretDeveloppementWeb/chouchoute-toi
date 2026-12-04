@@ -76,10 +76,35 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | The measure, and the visitor's choice
+    |--------------------------------------------------------------------------
+    |
+    | By default every visitor is measured, with an identifier kept thirteen
+    | months at most, and anyone can refuse: a refusal stops the measure on
+    | that browser for thirteen months, or until the visitor resumes it. Give
+    | them a button in your privacy policy: a form posting to the route
+    | analytics.web.choice, or a call to falconRefuseMeasure(). The consent
+    | asked here is consent to this measure alone, never to a third party's
+    | cookies.
+    |
+    */
+
+    'measure' => [
+        // true keeps a visitor to a session-scoped identifier until they consent
+        // (Analytics::grant(), or falconGrantMeasure()). false measures by default.
+        'ask_consent' => false,
+
+        // The cookie a refusal lives in, value "1". The package exempts it from
+        // encryption itself, so a banner may write it too.
+        'refusal_cookie' => 'fa_refused',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Host identity (zero-code integration)
     |--------------------------------------------------------------------------
     |
-    | The package resolves the subject, exclusions and consent from these
+    | The package resolves the subject and the exclusions from these
     | declarative values, so a host only needs @analyticsCollector and these
     | settings. For advanced logic, register closures on the Analytics manager
     | from a service provider (they take precedence):
@@ -90,18 +115,10 @@ return [
 
     'identity' => [
         // Guards whose authenticated user is the tracked subject (type = guard name).
-        // None: the public site has no accounts, and the booking client space
-        // opens by an emailed link, not through a guard.
         'subject_guards' => [],
 
         // Guards whose authenticated user is excluded entirely (internal staff).
-        // Nothing is collected while an `admin` session is open, and the collector
-        // script is not even rendered on those pages. Public traffic is never
-        // affected: the exclusion is evaluated per request, on the guard alone.
         'exclude_guards' => ['admin'],
-
-        // Cookie whose value "1" grants the persistent visitor id (null = always session-scoped).
-        'consent_cookie' => null,
 
         // Display metadata per subject guard, resolved at render time only (never
         // stored). For each guard: an optional 'label' shown instead of the guard
@@ -158,7 +175,6 @@ return [
 
         // Middleware protecting the screens. The default suits a single-guard
         // app; override to match the project (e.g. ['web', 'auth:admin']).
-        // `auth.session` closes a session whose password changed elsewhere.
         'middleware' => ['web', 'auth:admin', 'auth.session'],
 
         /*
@@ -258,8 +274,7 @@ return [
     |
     */
 
-    // Twice the longest is kept · 730 days, within the twenty-five months the
-    // CNIL allows a measurement without a consent banner.
+    // A list, so a published copy replaces it whole and never gets these back.
     'periods' => [7 => null, 30 => null, 90 => null, 365 => '12 derniers mois'],
 
     'default_period' => 30,

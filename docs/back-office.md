@@ -166,8 +166,12 @@ du public · `config/analytics.php` porte `exclude_guards => ['admin']`.
 - un nom de garde absent de `config/auth.php` est ignoré sans erreur ·
   `php artisan analytics:check` le signale ;
 - la mesure se passe de consentement · adresses IP anonymisées
-  (`anonymize_ip => true`), aucun cookie de mesure, donc aucun bandeau sur le
-  site.
+  (`anonymize_ip => true`), un cookie de mesure de treize mois au plus, et aucun
+  bandeau · **chacun peut la refuser** depuis la section « Cookies » des
+  mentions légales, un formulaire du site vers la route `analytics.web.choice` ·
+  la page de confidentialité de booking le dit aussi, par la copie que le site en
+  garde (`resources/views/vendor/booking/public/privacy/index.blade.php`), qui
+  ne suit plus les versions de booking.
 
 ## Ce qu'analytics garde
 
