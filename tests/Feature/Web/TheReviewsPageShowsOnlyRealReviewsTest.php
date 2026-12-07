@@ -201,11 +201,12 @@ final class TheReviewsPageShowsOnlyRealReviewsTest extends TestCase
         Http::fake(['places.googleapis.com/*' => Http::response($this->googleAnswer())]);
 
         $reviewed = $this->reviewedNode();
-        $named = ['@type' => 'BeautySalon', '@id' => SiteGraphService::id('business'), 'name' => config('entreprise.nom')];
 
+        $this->assertSame(SiteGraphService::id('business'), $reviewed['@id']);
         $this->assertSame('4.8', $reviewed['aggregateRating']['ratingValue']);
         $this->assertSame('27', $reviewed['aggregateRating']['ratingCount']);
-        $this->assertSame($named, $reviewed['aggregateRating']['itemReviewed']);
+        // Nested in the business, a rating needs no itemReviewed · Google reads a repeated one as a conflict.
+        $this->assertArrayNotHasKey('itemReviewed', $reviewed['aggregateRating']);
 
         $review = $reviewed['review'][0];
 
@@ -214,7 +215,7 @@ final class TheReviewsPageShowsOnlyRealReviewsTest extends TestCase
         $this->assertSame('5', $review['reviewRating']['ratingValue']);
         $this->assertSame('Toujours aussi précise.', $review['reviewBody']);
         $this->assertSame('2026-10-12', $review['datePublished']);
-        $this->assertSame($named, $review['itemReviewed']);
+        $this->assertArrayNotHasKey('itemReviewed', $review);
         $this->assertCount(1, $reviewed['review']);
         Http::assertNothingSent();
     }
