@@ -14,7 +14,6 @@
 @section('schema')
     @php
         $entreprise = ['@id' => \App\Services\SiteGraphService::id('business')];
-        $evalue = \Illuminate\Support\Arr::only(\App\Services\SiteGraphService::business(), ['@type', '@id', 'name']);
 
         if (! empty($snapshotRating) && ! empty($snapshotTotal)) {
             $entreprise['aggregateRating'] = [
@@ -23,7 +22,6 @@
                 'bestRating' => '5',
                 'worstRating' => '1',
                 'ratingCount' => (string) $snapshotTotal,
-                'itemReviewed' => $evalue,
             ];
         }
 
@@ -39,7 +37,6 @@
                 ],
                 'reviewBody' => $avis['texte'],
                 ...(empty($avis['publie_le']) ? [] : ['datePublished' => $avis['publie_le']]),
-                'itemReviewed' => $evalue,
             ];
         }
     @endphp
